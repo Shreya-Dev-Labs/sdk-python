@@ -4,6 +4,7 @@ from typing import Literal, cast
 from uuid import UUID
 
 from ... import _transport
+from ..._secret_validation import validate_secret_name
 from ..client import AuthenticatedClient
 from ..models.active_security_policy import ActiveSecurityPolicy
 from ..models.add_gate_requirement import AddGateRequirement
@@ -2735,6 +2736,7 @@ class Operations:
         *,
         body: SecretValue,
     ) -> StoredSecret:
+        validate_secret_name(name)
         with _transport.operation_errors():
             response = operation_put_organization_secret.sync_detailed(
                 client=self._api,
@@ -3503,6 +3505,7 @@ class Operations:
         *,
         body: SecretValue,
     ) -> StoredSecret:
+        validate_secret_name(name)
         with _transport.operation_errors():
             response = operation_set_organization_secret.sync_detailed(
                 client=self._api,
@@ -6209,6 +6212,7 @@ class AsyncOperations:
         *,
         body: SecretValue,
     ) -> StoredSecret:
+        validate_secret_name(name)
         with _transport.operation_errors():
             response = await operation_put_organization_secret.asyncio_detailed(
                 client=self._api,
@@ -6977,6 +6981,7 @@ class AsyncOperations:
         *,
         body: SecretValue,
     ) -> StoredSecret:
+        validate_secret_name(name)
         with _transport.operation_errors():
             response = await operation_set_organization_secret.asyncio_detailed(
                 client=self._api,
